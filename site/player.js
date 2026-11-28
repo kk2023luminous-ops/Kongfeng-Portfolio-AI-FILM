@@ -3,8 +3,7 @@
   const video = el('feature');
   const screen = el('screening');
   const seek = el('timeline-seek');
-  const qualityButtons = [...document.querySelectorAll('[data-quality]')];
-  let film = '', quality = '1080', maxResolution = 1080, pending = null, resumeAfterScrub = false;
+  let film = '', maxResolution = 1080, pending = null, resumeAfterScrub = false;
   let markerDrag = null;
   let scrubTime = null;
   let panelTimer = null, lastAudibleVolume = 1;
@@ -44,7 +43,6 @@
   }
   function closePanels() {
     clearTimeout(panelTimer);
-    panel('quality', false);
     panel('volume', false);
   }
   function openPanel(name) {
@@ -53,7 +51,7 @@
     closePanels();
     panel(name, true);
   }
-  for (const name of ['quality', 'volume']) {
+  for (const name of ['volume']) {
     const option = el(name + '-toggle').closest('.player-option');
     option.addEventListener('pointerenter', event => {
       if (event.pointerType === 'mouse') openPanel(name);
@@ -68,7 +66,6 @@
       if (!option.contains(event.relatedTarget)) closePanels();
     });
   }
-  el('quality-toggle').onclick = () => openPanel('quality');
   el('volume-toggle').onclick = () => {
     if (video.muted || video.volume === 0) {
       if (video.volume === 0) video.volume = lastAudibleVolume;
@@ -82,32 +79,7 @@
   screen.addEventListener('keydown', event => {
     if (event.key === 'Escape') closePanels();
   });
-  function qualityLabel() {
-    qualityButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.quality === quality)));
-    el('quality-panel').style.setProperty('--quality-stop', (qualityButtons.filter(button=>!button.hidden).findIndex(button => button.dataset.quality === quality) * 28 + 14) + 'px');
-    el('quality-toggle').setAttribute('aria-label', '视频清晰度：' + (quality === 'auto' ? '自动' : quality + 'p'));
-  }
-  function sourceFor(value) {
-    const requested = value === 'auto'
-      ? (navigator.connection?.saveData ? '480' : String(maxResolution))
-      : value;
-    const resolution = String(Math.min(Number(requested),maxResolution));
-    return 'assets/' + film + '-' + (resolution === '1080' ? 'hd' : resolution) + '.mp4';
-  }
-  for (const button of qualityButtons) button.onclick = () => {
-    const value = button.dataset.quality;
-    closePanels();
-    if (value === quality) return;
-    const snapshot = {time:pending ? pending.time : video.currentTime, play:pending ? pending.play : !video.paused};
-    quality = value;
-    qualityLabel();
-    const source = sourceFor(value);
-    if (video.currentSrc === new URL(source, location.href).href) return;
-    pending = snapshot;
-    el('player-status').textContent = '正在切换清晰度…';
-    video.src = source;
-    updateProgress();
-  };
+  function sourceFor() { return 'assets/' + film + '-' + (maxResolution === 1080 ? 'hd' : '720') + '.mp4'; }
   video.addEventListener('loadedmetadata', () => {
     if (pending) {
       const state = pending;
@@ -205,17 +177,14 @@
       scrubTime = null;
       film = id;
       maxResolution = maximum;
-      quality = String(maxResolution);
-      qualityButtons.forEach(button=>{button.hidden = button.dataset.quality !== 'auto' && (Number(button.dataset.quality)>maxResolution || (button.dataset.quality==='720' && maxResolution===1080));});
       pending = null;
       resumeAfterScrub = false;
       markerDrag = null;
       screen.classList.remove('scrubbing');
       closePanels();
-      qualityLabel();
       el('player-status').textContent = '';
       document.querySelector('.filmstrip').style.backgroundImage = 'url("assets/' + id + '-timeline.jpg")';
-      video.src = sourceFor(quality);
+      video.src = sourceFor();
       video.muted = false;
       updateVolume();
       updateProgress();
