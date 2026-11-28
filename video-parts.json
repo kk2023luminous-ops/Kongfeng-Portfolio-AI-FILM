@@ -1,0 +1,57 @@
+[
+  {
+    "output": "site/assets/commerce-drama-hd.mp4",
+    "parts": [
+      "video-parts/commerce-drama-hd.mp4.000",
+      "video-parts/commerce-drama-hd.mp4.001",
+      "video-parts/commerce-drama-hd.mp4.002"
+    ]
+  },
+  {
+    "output": "site/assets/debt-hd.mp4",
+    "parts": [
+      "video-parts/debt-hd.mp4.000",
+      "video-parts/debt-hd.mp4.001",
+      "video-parts/debt-hd.mp4.002",
+      "video-parts/debt-hd.mp4.003"
+    ]
+  },
+  {
+    "output": "site/assets/lingjing-clean-720.mp4",
+    "parts": [
+      "video-parts/lingjing-clean-720.mp4.000",
+      "video-parts/lingjing-clean-720.mp4.001",
+      "video-parts/lingjing-clean-720.mp4.002"
+    ]
+  },
+  {
+    "output": "site/assets/tomorrow-hd.mp4",
+    "parts": [
+      "video-parts/tomorrow-hd.mp4.000",
+      "video-parts/tomorrow-hd.mp4.001",
+      "video-parts/tomorrow-hd.mp4.002",
+      "video-parts/tomorrow-hd.mp4.003",
+      "video-parts/tomorrow-hd.mp4.004",
+      "video-parts/tomorrow-hd.mp4.005"
+    ]
+  },
+  {
+    "output": "site/assets/witch-clean-hd.mp4",
+    "parts": [
+      "video-parts/witch-clean-hd.mp4.000",
+      "video-parts/witch-clean-hd.mp4.001",
+      "video-parts/witch-clean-hd.mp4.002",
+      "video-parts/witch-clean-hd.mp4.003"
+    ]
+  },
+  {
+    "output": "site/assets/xian-clean-hd.mp4",
+    "parts": [
+      "video-parts/xian-clean-hd.mp4.000",
+      "video-parts/xian-clean-hd.mp4.001",
+      "video-parts/xian-clean-hd.mp4.002",
+      "video-parts/xian-clean-hd.mp4.003",
+      "video-parts/xian-clean-hd.mp4.004"
+    ]
+  }
+]

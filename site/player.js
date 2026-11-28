@@ -89,7 +89,7 @@
   }
   function sourceFor(value) {
     const requested = value === 'auto'
-      ? (navigator.connection?.saveData ? '480' : innerWidth * devicePixelRatio >= 1600 ? '1080' : '720')
+      ? (navigator.connection?.saveData ? '480' : String(maxResolution))
       : value;
     const resolution = String(Math.min(Number(requested),maxResolution));
     return 'assets/' + film + '-' + (resolution === '1080' ? 'hd' : resolution) + '.mp4';
@@ -206,7 +206,7 @@
       film = id;
       maxResolution = maximum;
       quality = String(maxResolution);
-      qualityButtons.forEach(button=>{button.hidden = button.dataset.quality !== 'auto' && Number(button.dataset.quality)>maxResolution;});
+      qualityButtons.forEach(button=>{button.hidden = button.dataset.quality !== 'auto' && (Number(button.dataset.quality)>maxResolution || (button.dataset.quality==='720' && maxResolution===1080));});
       pending = null;
       resumeAfterScrub = false;
       markerDrag = null;
